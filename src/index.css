@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #FFFFFF;
+  --color-brand-surface: #F8FAFC;
+  --color-brand-border: #E2E8F0;
+  --color-brand-primary: #6366F1;
+  --color-brand-purple: #8B5CF6;
+  --color-brand-blue: #2563EB;
+  --color-brand-success: #10B981;
+  --color-brand-text: #0F172A;
+  --color-brand-muted: #64748B;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Clean geometric sans-serif used for all headings site-wide */
+  --font-heading: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 font-sans antialiased selection:bg-indigo-500/20 selection:text-indigo-900;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
+
+@keyframes orbit-spin {
+  0% { transform: rotateX(65deg) rotateZ(0deg); }
+  100% { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+@keyframes orbit-spin-reverse {
+  0% { transform: rotateX(65deg) rotateZ(360deg); }
+  100% { transform: rotateX(65deg) rotateZ(0deg); }
+}
+
+@keyframes counter-orbit-spin {
+  0% { transform: rotateZ(0deg) rotateX(-65deg); }
+  100% { transform: rotateZ(-360deg) rotateX(-65deg); }
+}
+
+@keyframes counter-orbit-spin-reverse {
+  0% { transform: rotateZ(-360deg) rotateX(-65deg); }
+  100% { transform: rotateZ(0deg) rotateX(-65deg); }
+}
+
+.animate-orbit {
+  animation: orbit-spin 20s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 30s linear infinite;
+}
+
+.animate-counter-orbit {
+  animation: counter-orbit-spin 20s linear infinite;
+}
+
+.animate-counter-orbit-reverse {
+  animation: counter-orbit-spin-reverse 30s linear infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
