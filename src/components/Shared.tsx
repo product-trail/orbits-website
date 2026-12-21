@@ -12,9 +12,10 @@ export function Logo({
 } = {}) {
   return (
     <div className={`inline-flex items-center group cursor-pointer ${containerClassName}`}>
-      <img 
-        src="/assets/aistudio/Orbits_Gradient_Tech_Logo_ef511853.png" 
-        alt="Orbits" 
+      {/* Temporary Christmas logo — swap back to Orbits_Gradient_Tech_Logo_ef511853.png after the holidays */}
+      <img
+        src="/assets/aistudio/Orbits_Christmas_Logo.png"
+        alt="Orbits"
         className={`${className} object-contain select-none transition-transform duration-200 group-hover:scale-105`} 
       />
     </div>
