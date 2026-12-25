@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Logo, Button, ScrollOffering, APP_URL } from './Shared';
+import { Logo, Button, ScrollOffering, APP_URL, trackCtaClick } from './Shared';
 import { ProductAppMockup } from './ProductAppMockup';
 
 export function Navbar() {
@@ -36,7 +36,13 @@ export function Navbar() {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <Button href={APP_URL} variant="primary">Try Orbits Free</Button>
+            <Button
+              href={APP_URL}
+              variant="primary"
+              onClick={() => trackCtaClick('cta_click_nav_top', { cta_label: 'Try Orbits Free', cta_position: 'top_nav' })}
+            >
+              Try Orbits Free
+            </Button>
           </div>
 
           {/* Mobile Toggle */}
@@ -58,7 +64,17 @@ export function Navbar() {
             <a href="#for-teams" onClick={() => setIsOpen(false)} className="text-slate-600 hover:text-slate-900 py-2 font-medium">For Teams</a>
             <a href="#faq" onClick={() => setIsOpen(false)} className="text-slate-600 hover:text-slate-900 py-2 font-medium">FAQ</a>
             <div className="pt-4 mt-2 border-t border-slate-200">
-              <Button className="w-full" variant="primary" href={APP_URL} onClick={() => setIsOpen(false)}>Try Orbits Free</Button>
+              <Button
+                className="w-full"
+                variant="primary"
+                href={APP_URL}
+                onClick={() => {
+                  trackCtaClick('cta_click_nav_top', { cta_label: 'Try Orbits Free', cta_position: 'top_nav' });
+                  setIsOpen(false);
+                }}
+              >
+                Try Orbits Free
+              </Button>
             </div>
           </div>
         )}
@@ -95,6 +111,7 @@ export function Hero() {
               variant="primary"
               className="px-8 py-4 text-base sm:text-lg shadow-md hover:shadow-lg transition-all"
               href={APP_URL}
+              onClick={() => trackCtaClick('cta_click_hero_center', { cta_label: 'Try Orbits Free', cta_position: 'hero_center' })}
             >
               Try Orbits Free
             </Button>

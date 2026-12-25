@@ -27,6 +27,22 @@ export type ButtonVariant = 'primary' | 'secondary' | 'white';
 // The live Orbits app. All primary CTAs across the site send users here.
 export const APP_URL = 'https://app.myorbits.in';
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+// Fires a GA4 event for a CTA click, tagged with where on the page it lives.
+export function trackCtaClick(eventName: string, params: Record<string, string> = {}) {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', eventName, {
+      destination_url: APP_URL,
+      ...params,
+    });
+  }
+}
+
 type ButtonAsButton = React.ComponentPropsWithoutRef<'button'> & {
   href?: undefined;
 };

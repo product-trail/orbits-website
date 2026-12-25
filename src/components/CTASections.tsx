@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Logo, ScrollHeader, ScrollOffering, APP_URL } from './Shared';
+import { Button, Logo, ScrollHeader, ScrollOffering, APP_URL, trackCtaClick } from './Shared';
 import { ChevronDown } from 'lucide-react';
 
 export function Fomo() {
@@ -20,7 +20,12 @@ export function Fomo() {
             <span className="text-slate-900 font-semibold">Orbits is built to change that.</span>
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button variant="primary" className="px-8 py-4 text-base sm:text-lg shadow-md hover:shadow-lg" href={APP_URL}>
+            <Button
+              variant="primary"
+              className="px-8 py-4 text-base sm:text-lg shadow-md hover:shadow-lg"
+              href={APP_URL}
+              onClick={() => trackCtaClick('cta_click_midpage_fomo', { cta_label: 'Try Orbits Free', cta_position: 'midpage_fomo' })}
+            >
               Try Orbits Free
             </Button>
           </div>
@@ -165,10 +170,20 @@ export function FinalCta() {
         {/* Animated Offering: Revealed second on scroll */}
         <ScrollOffering>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button variant="primary" className="px-8 py-4 text-base sm:text-lg w-full sm:w-auto shadow-md" href={APP_URL}>
+            <Button
+              variant="primary"
+              className="px-8 py-4 text-base sm:text-lg w-full sm:w-auto shadow-md"
+              href={APP_URL}
+              onClick={() => trackCtaClick('cta_click_footer_try', { cta_label: 'Try Orbits Free', cta_position: 'footer' })}
+            >
               Try Orbits Free
             </Button>
-            <Button variant="secondary" className="px-8 py-4 text-base sm:text-lg w-full sm:w-auto shadow-xs" href={APP_URL}>
+            <Button
+              variant="secondary"
+              className="px-8 py-4 text-base sm:text-lg w-full sm:w-auto shadow-xs"
+              href={APP_URL}
+              onClick={() => trackCtaClick('cta_click_footer_join', { cta_label: 'Join Early Access', cta_position: 'footer' })}
+            >
               Join Early Access
             </Button>
           </div>
